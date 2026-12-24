@@ -33,7 +33,7 @@ The build is a static site. On Vercel or Netlify, import the repository and use:
 - Build command: `npm run build`
 - Output directory: `dist`
 
-After the first deploy, put your domain in front of `/og.jpg` in `index.html`. Social networks need an absolute image URL. The Speaker Lab microphone needs HTTPS, which both hosts provide.
+The live site is at https://interactup-speak-up.vercel.app and redeploys on every push to `main`. If the address changes, update `og:url` and `og:image` in `index.html`. The Speaker Lab microphone needs HTTPS, which both hosts provide.
 
 ## Where things are
 
