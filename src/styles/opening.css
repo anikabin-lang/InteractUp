@@ -1,6 +1,6 @@
 /* The room: a bubble opens into a full auditorium, then folds back */
 .opening { background: var(--color-emerald); color: var(--color-chalk); }
-.opening-stage { position: relative; height: 100svh; min-height: 34rem; overflow: clip; }
+.opening-stage { position: relative; height: 100lvh; min-height: 34rem; overflow: clip; }
 .opening-reveal, .opening-photo, .opening-frame, .opening-shade { position: absolute; inset: 0; }
 .opening-photo { background: var(--color-ink); }
 .opening-frame:not(:first-child) { inset: 0 0 0 50%; clip-path: inset(100% 0 0 0); transition: clip-path 0.9s var(--ease-voice); }
@@ -9,7 +9,8 @@
 .opening-frame[data-on='true'] img { transform: none; }
 .opening-shade { background: linear-gradient(to top, rgb(16 25 53 / 0.88), rgb(16 25 53 / 0.3) 60%, rgb(16 25 53 / 0.45)); }
 
-.opening-line { position: absolute; inset: auto 0 clamp(1.75rem, 5svh, 3.5rem); transition: opacity 0.3s, visibility 0s; }
+/* Text sits above the phone's toolbars whenever they show. */
+.opening-line { position: absolute; inset: auto 0 calc(100lvh - 100dvh + clamp(1.75rem, 5svh, 3.5rem)); transition: opacity 0.3s, visibility 0s; }
 .opening:not([data-beat='-1']) .opening-line { opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0s 0.25s; }
 .opening-line h2 { font-family: var(--font-display); letter-spacing: -0.015em; }
 .opening-line h2 span { display: block; }
@@ -33,11 +34,11 @@
   .opening-beats { left: var(--gutter); top: 50%; width: 43vw; transform: translateY(-50%); }
 }
 @media (max-width: 1023px) and (min-height: 501px), (max-width: 599px) {
-  .opening-frame:not(:first-child) { inset: 0 0 40% 0; }
+  .opening-frame:not(:first-child) { inset: 0 0 auto; height: calc((var(--fold, 53) + 7) * 1svh); }
   .opening-frame:first-child img { object-position: 72% 50%; }
-  .opening-beats { inset: 56% var(--gutter) auto; }
+  .opening-beats { inset: calc((var(--fold, 53) + 3) * 1svh) var(--gutter) auto; }
 }
-@media (max-height: 500px) and (max-width: 1023px) {
+@media (max-height: 500px) and (max-width: 1023px) and (orientation: landscape) {
   .opening-stage { min-height: 0; }
   .opening-foot p { display: none; }
   .opening-beats { top: 56%; }
@@ -47,7 +48,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .scroll-cue svg { animation: nudge 2.2s var(--ease-voice) infinite; }
-  .opening { height: 380svh; }
+  .opening { height: calc(100lvh + 280svh); }
   .opening-stage { position: sticky; top: 0; }
   .opening-is, .opening-beats li { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
   .opening:not([data-beat='-1']) .opening-is, .opening-beats li[data-state='active'] { opacity: 1; visibility: visible; transition: opacity 0.4s 0.15s, visibility 0s; }

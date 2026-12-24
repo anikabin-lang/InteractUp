@@ -3,6 +3,7 @@ import { ButtonLink } from '@/components/ui/Button.tsx'
 import { Photo } from '@/components/ui/Photo.tsx'
 import { beats } from '@/data/opening.ts'
 import { gsap, media, useGSAP } from '@/lib/motion.ts'
+import { smallViewportHeight } from '@/lib/viewport.ts'
 
 /**
  * Second section: a speech bubble opens into a full room and InteractUp's own line,
@@ -22,14 +23,24 @@ export function Opening() {
         if (!any) return
         const bubble = side ? 'inset(26% 34% 26% 34% round 56px 56px 56px 8px)' : 'inset(34% 18% 38% 18% round 36px 36px 36px 6px)'
         const full = 'inset(0px 0% 0% 0% round 0px 0px 0px 0px)'
-        const folded = side ? 'inset(92px 3.2% 9% 51% round 56px 56px 56px 8px)' : 'inset(84px 5% 47% 5% round 32px 32px 32px 6px)'
+        const stage = root.current!.querySelector<HTMLElement>('.opening-stage')!
+        // On phones the photo folds to just above the text, which is placed by the height with toolbars showing.
+        const folded = () => {
+          if (side) return 'inset(92px 3.2% 9% 51% round 56px 56px 56px 8px)'
+          const h = smallViewportHeight()
+          // Short phones give the text more of the screen.
+          const fold = h < 600 ? 38 : h < 700 ? 53 : 59
+          root.current!.style.setProperty('--fold', String(fold))
+          return `inset(84px 5% ${(100 - (fold * h) / stage.offsetHeight).toFixed(2)}% 5% round 32px 32px 32px 6px)`
+        }
         gsap
           .timeline({
             defaults: { ease: 'none' },
             scrollTrigger: {
               trigger: root.current,
               start: 'top top',
-              end: 'bottom bottom',
+              end: () => `+=${root.current!.offsetHeight - stage.offsetHeight}`,
+              invalidateOnRefresh: true,
               scrub: 0.5,
               onUpdate: ({ progress: p }) => {
                 setOpen(p > 0.1)

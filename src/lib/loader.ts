@@ -59,7 +59,7 @@ export async function runLoader(onOpen: () => void) {
   }
   el.dataset.state = 'open'
   // Let the bubble shrink away before the first word arrives.
-  if (!quick) await wait(380)
+  await wait(quick ? 420 : 380)
   lockScroll(false)
   onOpen()
   release()

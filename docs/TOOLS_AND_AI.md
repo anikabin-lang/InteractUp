@@ -18,7 +18,7 @@ Used during development only: Playwright and axe-core for checks, Python with Pi
 
 ## AI tools
 
-**Claude Code (Anthropic, model Claude Opus 5.6)** was used extensively. Working from a written creative brief by the participant, it:
+**Claude Code (Anthropic, model Claude Opus 5.6)** was used extensively. Working from a written creative brief by the team, Anika Jain and Krish, it:
 
 - researched the official site and the motion reference
 - proposed the concept, visual direction and copy

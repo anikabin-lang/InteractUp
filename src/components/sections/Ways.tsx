@@ -10,6 +10,7 @@ import { runLoader } from '@/lib/loader.ts'
 import { gsap, media, ScrollTrigger, useGSAP } from '@/lib/motion.ts'
 import { openInitiative } from '@/lib/openInitiative.ts'
 import { scrollToHash, scrollToY } from '@/lib/scroll.ts'
+import { smallViewportHeight } from '@/lib/viewport.ts'
 
 const last = ways.length - 1
 const stateOf = (i: number, active: number) => (i === active ? 'active' : i < active ? 'after' : 'before')
@@ -26,25 +27,34 @@ export function Ways({ onTone }: { onTone: (on: string) => void }) {
   const [fits, setFits] = useState<{ size: number; words: Fit[]; up: Fit }>()
   const state = ways[active]
 
+  /** How far the page scrolls while the stage is held in place. */
+  const travel = () => root.current!.offsetHeight - root.current!.querySelector<HTMLElement>('.hero-stage')!.offsetHeight
+
   // Fit every verb to the same width and height for this viewport.
   useLayoutEffect(() => {
     let width = 0
     let height = 0
     const measure = () => {
       const w = type.current!.clientWidth
-      const h = window.innerHeight
-      // Ignore the small height changes mobile browsers make when their toolbar hides.
-      if (w === width && Math.abs(h - height) < 120) return
+      // Unlike innerHeight, this does not change when a phone hides its toolbars, so the type stays put.
+      const h = smallViewportHeight()
+      if (w === width && h === height) return
       width = w
       height = h
       const wide = window.innerWidth >= 1024
-      const size = wide ? Math.min((h * 0.335) / 0.7, w * 0.36) : Math.min((h * (h < 700 ? 0.165 : 0.2)) / 0.7, w * 0.62)
+      const el = root.current!
+      // Small screens show less copy. Set here, not in a media query, so it holds steady when toolbars hide.
+      el.dataset.fit = wide ? 'full' : h < 540 ? 'short' : h <= 700 ? 'compact' : 'full'
+      const copyHeight = copy.current!.offsetHeight
+      let size = wide ? Math.min((h * 0.335) / 0.7, w * 0.36) : Math.min((h * (h < 700 ? 0.165 : 0.2)) / 0.7, w * 0.62)
+      // Upright phones stack the type above the copy, so both lines have to fit in what is left.
+      if (!wide && h >= 500 - (window.innerWidth < 600 ? 100 : 0)) size = Math.min(size, (h - copyHeight - 88) / 1.54)
       setFits({
         size,
         words: ways.map((s) => fitText(s.verb.toUpperCase(), w, size)),
         up: fitText('UP', w * (wide ? 0.4 : 0.52), size),
       })
-      root.current!.style.setProperty('--copy-h', `${copy.current!.offsetHeight}px`)
+      el.style.setProperty('--copy-h', `${copyHeight}px`)
     }
     measure()
     document.fonts.load('900 100px "Anybody Variable"').then(() => {
@@ -62,7 +72,8 @@ export function Ways({ onTone }: { onTone: (on: string) => void }) {
         ScrollTrigger.create({
           trigger: root.current,
           start: 'top top',
-          end: 'bottom bottom',
+          end: () => `+=${travel()}`,
+          invalidateOnRefresh: true,
           onUpdate: (self) => setActive(Math.min(last, Math.floor(self.progress * (last + 0.85)))),
         })
         return () => setActive(0)
@@ -93,10 +104,8 @@ export function Ways({ onTone }: { onTone: (on: string) => void }) {
   useEffect(() => onTone(state.on), [state.on, onTone])
 
   const jump = (i: number) => {
-    const el = root.current!
-    const travel = el.offsetHeight - window.innerHeight
-    if (travel < 10) return scrollToHash('#initiatives')
-    scrollToY(el.offsetTop + (travel * (i + 0.35)) / (last + 0.85))
+    if (travel() < 10) return scrollToHash('#initiatives')
+    scrollToY(root.current!.offsetTop + (travel() * (i + 0.35)) / (last + 0.85))
   }
 
   return (

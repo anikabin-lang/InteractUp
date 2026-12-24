@@ -1,11 +1,14 @@
 .hero {
   --step: 48svh;
-  height: calc(100svh + var(--steps) * var(--step));
+  /* 100lvh is the screen once a phone hides its toolbars. The stage fills that, so no page shows below it.
+     --tuck is how much of the stage the toolbars cover right now; content at the bottom stays above it. */
+  --tuck: calc(100lvh - 100dvh);
+  height: calc(100lvh + var(--steps) * var(--step));
 }
 .hero-stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100lvh;
   min-height: 34rem;
   overflow: clip;
   background: var(--field);
@@ -57,7 +60,7 @@
 }
 
 /* Scenes drawn from the logo */
-.hero-cast { position: absolute; bottom: 0; left: 42.5%; width: 27.5%; height: min(66svh, 37vw); container-type: size; pointer-events: none; }
+.hero-cast { position: absolute; bottom: var(--tuck); left: 42.5%; width: 27.5%; height: min(66svh, 37vw); container-type: size; pointer-events: none; }
 .art { position: absolute; bottom: 0; left: 50%; width: min(94cqw, 100cqh * 0.83); height: auto; overflow: visible; transform: translateX(-50%); }
 .art:not([data-state='active']) { visibility: hidden; transition: visibility 0s 0.4s; }
 .art-part { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.75s cubic-bezier(0.3, 1.45, 0.5, 1) calc(0.15s + var(--i) * 0.08s); }
@@ -98,7 +101,7 @@
   position: absolute;
   z-index: 2;
   right: var(--gutter);
-  bottom: clamp(4.75rem, 11.5svh, 6.5rem);
+  bottom: calc(var(--tuck) + clamp(4.75rem, 11.5svh, 6.5rem));
   width: min(26rem, 26vw);
 }
 .hero-lines {
@@ -165,7 +168,7 @@
 .hero-index {
   position: absolute;
   z-index: 3;
-  inset: auto var(--gutter) 1.4rem;
+  inset: auto var(--gutter) calc(var(--tuck) + 1.4rem);
   display: flex;
   align-items: center;
   gap: clamp(0.25rem, 1.2vw, 1.25rem);
@@ -205,38 +208,43 @@
   .hero-talk { --talk: clamp(0.875rem, 2.4vw, 1.4rem); margin-bottom: 1rem; }
   .hero-talk ul { flex-flow: row wrap; justify-content: flex-start; gap: 0.45rem; }
   .hero-talk li:nth-child(n) { align-self: auto; margin-left: 0; }
-  .hero-cast { left: 48%; width: 50%; height: auto; top: calc(var(--nav-h) + 0.5rem + var(--size) * 0.95); bottom: var(--copy-h, 17rem); }
+  .hero-cast { left: 48%; width: 50%; height: auto; top: calc(var(--nav-h) + 0.5rem + var(--size) * 0.84); bottom: calc(var(--tuck) + var(--copy-h, 17rem)); }
   .hero-copy {
-    inset: auto 0 0;
+    inset: auto 0 var(--tuck);
     width: auto;
     padding: 1.25rem var(--gutter) 4.75rem;
     background: var(--field);
     transition: background-color 0.7s var(--ease-voice), opacity 0.6s ease 0.5s;
   }
-  .hero-index { bottom: 0.9rem; justify-content: space-between; }
+  .hero-index { bottom: calc(var(--tuck) + 0.9rem); justify-content: space-between; }
 }
 
+/* Phones: two bubbles on one line, which leaves the artwork room to be seen. */
+@media (max-width: 639px) { .hero-talk li:nth-child(n + 3) { display: none; } }
 @media (max-width: 400px) { .hero-lines { font-size: 1.0625rem; } }
 /* Small phones: give the scene more room. */
-@media (max-width: 1023px) and (max-height: 700px) {
-  .hero-talk li:nth-child(n + 3) { display: none; }
-  .hero-talk { margin-bottom: 0.75rem; }
-  .hero-lines { font-size: 0.9375rem; line-height: 1.4; }
-  .hero-copy > div:last-child { margin-top: 0.9rem; }
-  .hero-cast { left: 48%; width: 52%; top: calc(var(--nav-h) + var(--size) * 0.72); }
+@media (max-width: 1023px) {
+  .hero:not([data-fit='full']) {
+    .hero-talk li:nth-child(n + 3) { display: none; }
+    .hero-talk { margin-bottom: 0.75rem; }
+    .hero-lines { font-size: 0.9375rem; line-height: 1.4; }
+    .hero-copy > div:last-child { margin-top: 0.9rem; }
+    .hero-cast { left: 48%; width: 52%; top: calc(var(--nav-h) + var(--size) * 0.8); }
+  }
+  .hero[data-fit='short'] .hero-talk { display: none; }
 }
 /* Phones held sideways: type on top, copy at the right, no cast. */
-@media (max-width: 1023px) and (max-height: 500px) {
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
   .hero-stage { min-height: 0; }
   .hero-cast, .hero-index, .hero-talk { display: none; }
-  .hero-copy { inset: auto var(--gutter) 1.25rem auto; width: 46%; padding: 0; background: none; }
+  .hero-copy { inset: auto var(--gutter) calc(var(--tuck) + 1.25rem) auto; width: 46%; padding: 0; background: none; }
   .hero-lines { font-size: 1rem; }
   .hero-copy > div + div { margin-top: 0.75rem; }
 }
 
 /* Without motion the hero is a single still composition. */
 @media (prefers-reduced-motion: reduce) {
-  .hero { height: 100svh; min-height: 34rem; }
+  .hero { height: 100lvh; min-height: 34rem; }
 }
 /* Small and short at once: a single bubble. */
 @media (min-width: 1024px) and (max-width: 1279px) and (max-height: 680px) {

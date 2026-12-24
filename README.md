@@ -4,6 +4,10 @@ A redesign of [interactup.in](https://interactup.in/) for the InteractUp NEXUS N
 
 A speech bubble types, says "Hi." and makes way for "Speak up". Five verbs (speak, skill, show, start and link up) organise all 13 initiatives, and a variable typeface widens as things get louder.
 
+## Team
+
+Designed and built by **Anika Jain** and **Krish**.
+
 ## Run it
 
 You need Node 22.18 or newer.

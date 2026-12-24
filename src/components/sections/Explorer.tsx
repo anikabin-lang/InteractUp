@@ -1,17 +1,20 @@
 import { Plus } from 'lucide-react'
-import { type CSSProperties, useEffect, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { ButtonLink } from '@/components/ui/Button.tsx'
 import { VoiceHeading } from '@/components/ui/VoiceHeading.tsx'
 import { type ChapterId, chapterById, chapters } from '@/data/chapters.ts'
 import { type Initiative, initiatives } from '@/data/initiatives.ts'
-
+import { useNear } from '@/hooks/useNear.ts'
 import { onOpenInitiative } from '@/lib/openInitiative.ts'
+import { holdInPlace } from '@/lib/viewport.ts'
 
 type Filter = ChapterId | 'all'
 
 export function Explorer() {
   const [filter, setFilter] = useState<Filter>('all')
   const [open, setOpen] = useState<string | null>('core')
+  const root = useRef<HTMLElement>(null)
+  const near = useNear(root)
   useEffect(
     () =>
       onOpenInitiative((id) => {
@@ -29,7 +32,7 @@ export function Explorer() {
   }
 
   return (
-    <section id="initiatives" aria-labelledby="initiatives-title" className="wrap py-(--section)">
+    <section id="initiatives" ref={root} aria-labelledby="initiatives-title" className="wrap py-(--section)">
       <VoiceHeading id="initiatives-title" className="max-w-[14ch]">
         Thirteen initiatives to choose from
       </VoiceHeading>
@@ -51,19 +54,19 @@ export function Explorer() {
 
       <ul className="mt-6 border-t-2 border-ink">
         {shown.map((i) => (
-          <Row key={i.id} item={i} open={open === i.id} onToggle={() => setOpen(open === i.id ? null : i.id)} />
+          <Row key={i.id} item={i} open={open === i.id} near={near} onToggle={() => setOpen(open === i.id ? null : i.id)} />
         ))}
       </ul>
     </section>
   )
 }
 
-function Row({ item, open, onToggle }: { item: Initiative; open: boolean; onToggle: () => void }) {
+function Row({ item, open, near, onToggle }: { item: Initiative; open: boolean; near: boolean; onToggle: () => void }) {
   const c = chapterById[item.chapter]
   return (
     <li id={`row-${item.id}`} className="row border-b-2 border-ink" data-open={open} style={{ '--field': c.field, '--on': c.on } as CSSProperties}>
       <h3>
-        <button type="button" className="row-head" aria-expanded={open} aria-controls={`init-${item.id}`} onClick={onToggle}>
+        <button type="button" className="row-head" aria-expanded={open} aria-controls={`init-${item.id}`} onClick={(e) => { holdInPlace(e.currentTarget); onToggle() }}>
           <span className="row-name">{item.name}</span>
           <span className="row-focus">{item.focus}</span>
           <span className="row-cost">{item.cost}</span>
@@ -73,7 +76,7 @@ function Row({ item, open, onToggle }: { item: Initiative; open: boolean; onTogg
       <div className="row-panel" id={`init-${item.id}`} inert={!open}>
         <div className="overflow-hidden">
           <div className="row-body">
-            <img src={item.image} alt="" width={560} height={316} loading="lazy" className="bubble aspect-16/9 w-full object-cover" />
+            <img src={item.image} alt="" width={560} height={316} loading={near ? 'eager' : 'lazy'} className="bubble bg-ink/10 aspect-16/9 w-full object-cover" />
             <div>
               <p className="text-title font-medium">{item.description}</p>
               <p className="mt-4 max-w-[60ch] text-lead">{item.format}</p>
