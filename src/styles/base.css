@@ -1,0 +1,105 @@
+@layer base {
+  html {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+  }
+  section[id],
+  footer[id] {
+    scroll-margin-top: 4rem;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  img, video {
+    max-width: 100%;
+  }
+  button, summary, label, [role='tab'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--color-ink));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark {
+    --focus: var(--color-marigold);
+  }
+  ::selection {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+  dialog {
+    max-width: none;
+    max-height: none;
+    color: inherit;
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+@utility wrap {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 105%;
+  letter-spacing: -0.02em;
+}
+@utility bubble {
+  border-radius: var(--bubble);
+}
+@utility bubble-lg {
+  border-radius: var(--bubble-lg);
+}
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: text-underline-offset 0.25s var(--ease-voice);
+  &:hover {
+    text-underline-offset: 0.4em;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-marigold);
+  color: var(--color-ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

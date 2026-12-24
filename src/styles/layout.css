@@ -1,0 +1,9 @@
+.menu[open] { animation: menu-in 0.55s var(--ease-voice); }
+.menu-item { animation: menu-item 0.7s var(--ease-voice) calc(0.08s + var(--i) * 0.04s) backwards; }
+@keyframes menu-in {
+  from { clip-path: inset(0 0 100% 100% round 0 0 0 4rem); }
+  to { clip-path: inset(0); }
+}
+@keyframes menu-item {
+  from { font-stretch: 50%; font-weight: 200; }
+}

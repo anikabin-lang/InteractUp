@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env*
+.claude
+# Holds the participant name and links. Uploaded to Unstop, not kept here.
+docs/*.docx

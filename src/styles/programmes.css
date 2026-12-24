@@ -1,0 +1,82 @@
+/* Range inputs share one look: a track, and a speech bubble for a thumb. */
+input[type='range'] { appearance: none; width: 100%; height: 2.75rem; background: none; cursor: grab; }
+input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: currentColor; }
+input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; background: currentColor; }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 2.5rem; height: 2rem; margin-top: calc(-1rem + 2px); border: 0; border-radius: 1rem 1rem 1rem 0.15rem; background: var(--thumb, var(--color-emerald)); }
+input[type='range']::-moz-range-thumb { width: 2.5rem; height: 2rem; border: 0; border-radius: 1rem 1rem 1rem 0.15rem; background: var(--thumb, var(--color-emerald)); }
+
+/* Figures */
+.facts { margin-top: clamp(3rem, 7vw, 7rem); }
+.fact { display: flex; flex-direction: row-reverse; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 2px solid var(--color-ink); padding-block: clamp(0.75rem, 1.6vw, 1.5rem); }
+.fact dt { font-size: var(--text-lead); }
+.fact dd { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: clamp(2.5rem, 7vw, 6.5rem); line-height: 0.85; letter-spacing: -0.02em; white-space: nowrap; }
+
+/* Volume */
+.volume { margin-top: clamp(3rem, 7vw, 7rem); }
+.volume-word { margin-top: clamp(1.5rem, 3vw, 2.5rem); font-family: var(--font-display); font-size: clamp(2.4rem, 6.4vw, 6rem); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; color: var(--color-emerald); transition: font-stretch 0.6s var(--ease-voice), font-weight 0.6s var(--ease-voice); }
+.volume input { margin-top: 1rem; }
+.volume-round { display: grid; gap: 1rem 3rem; margin-top: 1.25rem; min-height: 15rem; align-content: start; }
+@media (min-width: 1024px) { .volume-round { grid-template-columns: 1fr 1.3fr auto; align-items: start; min-height: 7.5rem; } }
+
+/* Streak staircase */
+.stairs { --step: clamp(2rem, 4.4vw, 4.5rem); position: relative; display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; margin-top: clamp(6rem, 8vw, 8rem); }
+.stair { display: flex; justify-content: center; height: calc(var(--step) * (var(--i) + 1.4)); padding-top: 0.9rem; border-left: 2px solid var(--color-marigold); background: rgb(16 25 53 / 0.16); font-family: var(--font-display); font-weight: 750; font-stretch: 75%; font-size: clamp(0.8rem, 1.7vw, 1.6rem); line-height: 1.05; text-align: center; transition: background-color 0.4s, color 0.4s, font-stretch 0.5s var(--ease-voice); }
+.stair[data-reached='true'] { background: var(--color-ink); color: var(--color-chalk); font-stretch: 100%; }
+.climber {
+  position: absolute; z-index: 1; left: calc((var(--rank) + 0.5) * 100% / 6); bottom: calc(var(--step) * (var(--rank) + 1.4) + 0.6rem);
+  display: grid; place-items: center; width: clamp(3.5rem, 8vw, 7rem); aspect-ratio: 1.15; border-radius: 50% 50% 50% 6%;
+  background: var(--color-emerald); color: var(--color-chalk); font-family: var(--font-display); font-weight: 900; font-size: clamp(1rem, 2.2vw, 2rem);
+  transform: translateX(-50%); transition: left 0.6s var(--ease-voice), bottom 0.6s cubic-bezier(0.3, 1.8, 0.5, 1), background-color 0.3s, rotate 0.4s;
+}
+.stairs[style*='--rank: -1'] .climber, .stairs[style*='--rank:-1'] .climber { left: calc(var(--gutter) + clamp(3.5rem, 8vw, 7rem) / 2); bottom: calc(var(--step) * 1.4 + 0.6rem); }
+.stairs[data-paused='true'] .climber { background: var(--color-tangerine); color: var(--color-ink); rotate: -10deg; }
+
+/* Mind Nutrients: an hour cut into six */
+.hour { position: relative; overflow: clip; width: min(100%, 36rem); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
+.hour-seat { position: absolute; inset: 0; border-radius: 50%; clip-path: polygon(50% 50%, 21.700% 0, 78.300% 0); rotate: calc(var(--a)); background: var(--color-petal); transition: background-color 0.3s, scale 0.5s var(--ease-voice); scale: 0.94; }
+.hour-seat span { position: absolute; left: 50%; top: 6cqw; font-family: var(--font-display); font-weight: 900; font-size: 8cqw; line-height: 1; translate: -50% 0; rotate: calc(var(--a) * -1); }
+.hour-seat:hover { background: var(--color-tangerine); }
+.hour-seat[aria-pressed='true'] { background: var(--color-ink); color: var(--color-chalk); scale: 1; }
+.hour-seat:focus-visible { outline: none; background: var(--color-emerald); color: var(--color-chalk); }
+.hour-face { position: absolute; inset: 22%; display: grid; place-content: center; gap: 0.5rem; border-radius: 50%; background: var(--color-chalk); text-align: center; font-size: max(0.9rem, 3cqw); }
+.hour-face strong { font-size: 7.6cqw; line-height: 1; }
+.launch { display: grid; gap: 3rem; margin-top: var(--section); padding: clamp(1.75rem, 5vw, 5rem); border-radius: var(--bubble-lg); background: var(--color-emerald); color: var(--color-chalk); }
+.launch-steps { display: grid; gap: 2rem; }
+@media (min-width: 1024px) {
+  .launch { grid-template-columns: 1fr 1.1fr; gap: 5rem; }
+  .launch-steps li:nth-child(2) { margin-left: 12%; }
+  .launch-steps li:nth-child(3) { margin-left: 24%; }
+}
+
+/* Immersion */
+.delhi { position: relative; height: min(92svh, 60rem); min-height: 34rem; overflow: clip; }
+.delhi > img { position: absolute; inset: 0; object-position: 60% 60%; }
+.delhi::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 25 53 / 0.85), transparent 65%); }
+.delhi-copy { position: absolute; z-index: 1; inset: auto 0 clamp(2rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
+@media (min-width: 1024px) { .delhi-copy { grid-template-columns: 1fr auto; align-items: end; } }
+.day-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
+.day-tabs button { min-height: 3rem; font-family: var(--font-display); font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 500; font-stretch: 65%; transition: font-stretch 0.5s var(--ease-voice), font-weight 0.5s var(--ease-voice); }
+.day-tabs button[aria-selected='true'] { font-stretch: 105%; font-weight: 900; }
+.day-panel { margin-top: 1rem; padding: clamp(1.5rem, 3vw, 2.75rem); border-radius: var(--bubble-lg); background: var(--color-chalk); }
+.day-items { display: grid; gap: 0.7rem; margin-top: 1.25rem; font-size: var(--text-lead); line-height: 1.35; }
+@media (min-width: 1024px) { .day-panel { min-height: 24rem; } }
+@media (prefers-reduced-motion: no-preference) { .day-items li { animation: day-in 0.5s var(--ease-voice) calc(var(--i) * 0.05s) backwards; } }
+@keyframes day-in { from { opacity: 0; transform: translateX(-1.5rem); } }
+.estimate { --thumb: var(--color-marigold); align-self: start; padding: clamp(1.5rem, 3vw, 2.75rem); border-radius: var(--bubble-lg); background: var(--color-ink); color: var(--color-chalk); }
+.estimate-total { display: block; font-family: var(--font-display); font-weight: 900; font-stretch: 88%; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; color: var(--color-marigold); font-variant-numeric: tabular-nums; }
+
+/* Landmarks, each said at its own volume */
+.landmarks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.45em; margin-top: 1rem; font-family: var(--font-display); font-size: clamp(1.9rem, 4.2vw, 4.25rem); line-height: 1.08; letter-spacing: -0.01em; }
+.landmarks li { transition: opacity 0.3s; font-stretch: 58%; font-weight: 500; }
+.landmarks li:nth-child(odd) { font-stretch: 100%; font-weight: 900; }
+@media (hover: hover) {
+  /* Colour only: changing letter width here would rewrap the line under the pointer. */
+  .landmarks:hover li { opacity: 0.35; }
+  .landmarks li:hover { opacity: 1; }
+}
+.beyond { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 5vw, 5rem); }
+@media (min-width: 900px) { .beyond { grid-template-columns: 1.2fr 1.2fr 1fr; gap: 3rem; } }
+
+/* Post writer */
+.post { display: grid; gap: 1rem; align-content: start; padding: clamp(1.5rem, 3vw, 2.75rem); border-radius: var(--bubble-lg); background: var(--color-chalk); color: var(--color-ink); --focus: var(--color-ink); }
+.post textarea { width: 100%; border: 0; background: none; font-size: var(--text-lead); line-height: 1.45; resize: vertical; field-sizing: content; min-height: 16rem; }

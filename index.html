@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InteractUp: speak up, skill up, show up</title>
+    <meta name="description" content="InteractUp is a youth community for public speaking, live industry projects, careers and startups. 6,000+ members across 45+ campuses. Find your circle and join free." />
+    <meta name="theme-color" content="#006B4C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="InteractUp" />
+    <meta property="og:title" content="InteractUp: speak up, skill up, show up" />
+    <meta property="og:description" content="A youth community for public speaking, live projects, careers and startups. Find your circle and join free." />
+    <!-- Social crawlers need an absolute URL. Prefix this with your domain after deploying. -->
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Speak up. A podium and speech bubbles beside large type on a green field." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      /* Loader. Inline, so it shows before the stylesheet and script arrive. */
+      #loader { --w: clamp(9rem, 22vw, 14rem); --loaded: 0; position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #006b4c; animation: loader-bail 0s 9s forwards; }
+      #loader .b { position: relative; display: grid; place-items: center; width: var(--w); height: calc(var(--w) * 0.8); background: #f6f8f4; border-radius: 4rem 4rem 4rem 0.5rem; }
+      #loader .d { display: flex; gap: calc(var(--w) * 0.075); }
+      #loader i { width: calc(var(--w) * 0.11); aspect-ratio: 1; border-radius: 50%; background: #101935; opacity: clamp(0.18, var(--loaded) - var(--n), 1); transition: opacity 0.3s; animation: loader-dot 1.1s calc(var(--n) * 0.14s) infinite; }
+      #loader b { position: absolute; font: 900 calc(var(--w) * 0.36) 'Anybody Variable', sans-serif; font-stretch: 50%; color: #101935; opacity: 0; }
+      #loader[data-state='hello'] .d { opacity: 0; }
+      #loader[data-state='hello'] b { opacity: 1; font-stretch: 130%; transition: font-stretch 0.5s cubic-bezier(0.2, 0.9, 0.25, 1); }
+      #loader[data-state='open'] .d { visibility: hidden; }
+      #loader[data-state='open'][data-greeted] b { opacity: 1; font-stretch: 130%; }
+      #loader[data-state='open'] { background: transparent; pointer-events: none; }
+      #loader[data-state='open'] .b { transform: scale(0); transform-origin: 0 100%; transition: transform 0.45s cubic-bezier(0.6, -0.3, 0.7, 0.2); }
+      @keyframes loader-dot { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-45%); } }
+      @keyframes loader-bail { to { visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { #loader i { animation: none; } }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "InteractUp",
+        "url": "https://interactup.in/",
+        "description": "Youth development and leadership community for public speaking, live projects, careers and startups.",
+        "sameAs": ["https://www.linkedin.com/company/interactup/", "https://www.instagram.com/interactup/"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="loader" role="status" aria-label="Loading InteractUp"><div class="b"><div class="d"><i style="--n: 0"></i><i style="--n: 1"></i><i style="--n: 2"></i></div><b aria-hidden="true">Hi.</b></div></div>
+    <div id="root"></div>
+    <noscript>
+      <style>#loader { display: none; }</style>
+      <p style="padding: 2rem; font-family: sans-serif">
+        This site needs JavaScript. You can still <a href="https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0">join the InteractUp community on WhatsApp</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

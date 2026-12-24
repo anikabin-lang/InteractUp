@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/anybody/wdth.css';
+@import '@fontsource-variable/instrument-sans';
+@import './tokens.css';
+@import './base.css';
+@import './hero.css';
+@import './layout.css';
+@import './sections.css';
+@import './features.css';
+@import './opening.css';
+@import './programmes.css';
